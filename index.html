@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <title>JS-buổi 2-3</title>
+        <!-- Required meta tags -->
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, shrink-to-fit=no"
+        />
+
+        <!-- Bootstrap CSS v5.2.1 -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+            crossorigin="anonymous"
+        />
+    </head>
+
+    <body>
+        <h1 class="text-dark display-5 fw-bold text-center">DOM</h1>
+        <div class="container my-5">           
+            <h2 class="text-center text-primary">BT1: Tính tiền lương nhân viên</h2>
+            <form class="w-75 mx-auto">            
+                <div class="form-group my-2">
+                    <label for="luongNgay" class="form-label">Lương 1 ngày</label>
+                    <input type="number" id="luongNgay" name="luongNgay" placeholder="Nhập số tiền lương 1 ngày" class="form-control" />
+                </div>
+
+                <div class="form-group my-2">
+                    <label for="soNgay" class="form-label">Số ngày làm</label>
+                    <input id="soNgay" type="number" class="form-control" name="soNgay" placeholder="Nhập số ngày làm"/>
+                </div>
+                <button type="button" class="btn btn-success text-white my-2" id="tinhLuong" onclick="tongLuong()">Tính Lương</button>
+                <div id="ketQuaLuong" class="alert alert-light border mb-0"></div>                                             
+            </form>            
+        </div>
+        <hr />
+        <div class="container my-5">           
+            <h2 class="text-center text-primary">BT2: Tính giá trị trung bình</h2>
+            <form class="w-75 mx-auto">            
+                <div class="form-group my-2">
+                    <label for="so1" class="form-label">Số thứ 1</label>
+                    <input type="number" id="so1" name="so1" placeholder="Nhập số thứ 1" class="form-control" />
+                </div>
+                <div class="form-group my-2">
+                    <label for="so2" class="form-label">Số thứ 2</label>
+                    <input type="number" id="so2" name="so2" placeholder="Nhập số thứ 2" class="form-control" />
+                </div>
+                <div class="form-group my-2">
+                    <label for="soDien" class="form-label">Số kw Điện</label>
+                    <input type="number" id="soDien" name="soDien" placeholder="Nhập số kw Điện" class="form-control" />
+                </div>
+                <div class="form-group my-2">
+                    <label for="so1" class="form-label">Số thứ 4</label>
+                    <input type="number" id="so4" name="so4" placeholder="Nhập số thứ 4" class="form-control" />
+                </div>
+                <div class="form-group my-2">
+                    <label for="so5" class="form-label">Số thứ 5</label>
+                    <input type="number" id="so5" name="so5" placeholder="Nhập số thứ 5" class="form-control" />
+                </div>               
+                <button type="button" class="btn btn-success text-white my-2" id="tinhTBC" onclick="tinhTrungBinhCong()">Tính Trung bình</button>
+                <div id="ketQuaTBC" class="alert alert-light border mb-0"></div>                                             
+            </form>            
+        </div>
+        <hr />
+        <div class="container my-5">           
+            <h2 class="text-center text-primary">BT3: Quy đổi tiền</h2>
+            <form class="w-75 mx-auto">            
+                <div class="form-group my-2">
+                    <label for="giaTien" class="form-label">Gía tiền</label>
+                    <input type="number" id="giaTien" name="giaTien" placeholder="Nhập số tiền muốn đổi(USD)" class="form-control" />
+                    <small id="helpId" class="text-muted ms-2">Giá USD mặc định 1 USD = 23500 VND</small>
+                </div>                                   
+                <button type="button" class="btn btn-success text-white my-2" id="quyDoi" onclick="tinhQuyDoi()">Quy đổi tiền</button>
+                <div id="ketQuaQD" class="alert alert-light border mb-0"></div>                                             
+            </form>            
+        </div>
+        <hr />
+        <div class="container my-5">           
+            <h2 class="text-center text-primary">BT4: Tính chu vi và diện tích hình chữ nhật</h2>
+            <form class="w-75 mx-auto">            
+                <div class="form-group my-2">
+                    <label for="chieuDai" class="form-label">Chiều Dài</label>
+                    <input type="number" id="chieuDai" name="chieuDai" placeholder="Nhập chiều dài" class="form-control" />
+                </div>                                   
+                <div class="form-group my-2">
+                    <label for="chieuRong" class="form-label">Chiều Rộng</label>
+                    <input type="number" id="chieuRong" name="chieuRong" placeholder="Nhập chiều rộng" class="form-control" />
+                </div> 
+                <button type="button" class="btn btn-success text-white my-2" id="tinhHinhCN" onclick="tinhCVDT()">Tính chu vi - diện tích</button>
+                <div id="ketQuaChuVi" class="alert alert-light border mb-0"></div>
+                <small id="helpId" class="text-muted ms-2">Chu Vi = (Dài + Rộng) * 2</small>
+                <div id="ketQuaDienTich" class="alert alert-light border mb-0 mt-2"></div>                                            
+                <small id="helpId" class="text-muted ms-2">Diện Tích = Dài * Rộng</small>
+            </form>            
+        </div>
+        <hr />
+        <div class="container my-5">           
+            <h2 class="text-center text-primary">BT5: Tính tổng 2 ký số</h2>
+            <form class="w-75 mx-auto">            
+                <div class="form-group my-2">
+                    <label for="so2Chu" class="form-label">Số có 2 chữ số</label>
+                    <input type="number" id="so2Chu" name="so2Chu" placeholder="Nhập số có 2 chữ số(ví dụ 12, 34,...)" class="form-control" />
+                </div>                                   
+                <button type="button" class="btn btn-success text-white my-2" id="tinhTong" onclick="tinh2So()">Tính tổng</button>
+                <div id="ketQuaTinh2So" class="alert alert-light border mb-0"></div>                                             
+            </form>            
+        </div>
+        <script
+            src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+            integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+            crossorigin="anonymous"
+        ></script>
+
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+            integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+            crossorigin="anonymous"
+        ></script>
+        <script src="index.js"></script>
+    </body>
+</html>
